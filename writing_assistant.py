@@ -294,3 +294,46 @@ class WritingAssistant:
         repetitive_words.sort(key=lambda x: x["frequency"], reverse=True)
         
         return repetitive_words
+
+    def generate_dialogue(self, character1, character2, context=""):
+        """Генерация диалога между персонажами"""
+        traits1 = ", ".join(character1.get("traits", ["уверенный", "решительный"]))
+        traits2 = ", ".join(character2.get("traits", ["саркастичный", "осторожный"]))
+        
+        prompt = f"""
+        Персонаж 1: {character1['name']} ({traits1})
+        Персонаж 2: {character2['name']} ({traits2})
+        Контекст: {context or 'обсуждение важного вопроса'}
+        
+        Сгенерируйте естественный диалог между этими персонажами на 6-10 реплик.
+        """
+        
+        # В реальном приложении здесь был бы вызов к API GPT
+        dialogues = [
+            [
+                f"{character1['name']}: Мы должны действовать немедленно!",
+                f"{character2['name']}: Подожди, давай сначала обдумаем все варианты.",
+                f"{character1['name']}: У нас нет времени на раздумья!",
+                f"{character2['name']}: Поспешные решения приведут к ошибкам.",
+                f"{character1['name']}: Иногда риск оправдан...",
+                f"{character2['name']}: Я предлагаю компромисс."
+            ],
+            [
+                f"{character1['name']}: Почему ты мне не сказал об этом раньше?",
+                f"{character2['name']}: Ты бы не понял.",
+                f"{character1['name']}: Ты даже не дал мне шанса!",
+                f"{character2['name']}: Прошлый опыт подсказывает, что я был прав.",
+                f"{character1['name']}: Люди меняются...",
+                f"{character2['name']}: Может быть. Докажи."
+            ],
+            [
+                f"{character1['name']}: Я видел нечто невероятное!",
+                f"{character2['name']]: Опять твои фантазии?",
+                f"{character1['name']]: На этот раз это реально!",
+                f"{character2['name']]: Ладно, я слушаю...",
+                f"{character1['name']]: Это изменит всё!",
+                f"{character2['name']]: Говори уже наконец!"
+            ]
+        ]
+        
+        return random.choice(dialogues)
