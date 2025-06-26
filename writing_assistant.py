@@ -243,3 +243,29 @@ class WritingAssistant:
         plt.xticks(rotation=45, ha="right")
         plt.tight_layout()
         plt.show()
+
+    def style_consistency_check(self, project_id):
+        """Проверка стилевой согласованности глав"""
+        project = next((p for p in self.projects if p["id"] == project_id), None)
+        if not project or len(project["chapters"]) < 2:
+            return {}
+        
+        # Векторизация текста глав
+        vectorizer = TfidfVectorizer(stop_words='english')
+        texts = [chapter["content"] for chapter in project["chapters"]]
+        tfidf_matrix = vectorizer.fit_transform(texts)
+        
+        # Расчет попарной схожести
+        similarity_matrix = cosine_similarity(tfidf_matrix)
+        
+        # Средняя схожесть для каждой главы
+        avg_similarities = []
+        for i in range(similarity_matrix.shape[0]):
+            # Исключаем сравнение с самим собой
+            similarities = [sim for j, sim in enumerate(similarity_matrix[i]) if j != i]
+            avg_similarities.append(np.mean(similarities) if similarities else 0)
+        
+        return {
+            "similarity_matrix": similarity_matrix.tolist(),
+            "chapter_similarities": avg_similarities
+        }
