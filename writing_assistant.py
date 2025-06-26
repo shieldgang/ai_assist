@@ -216,3 +216,30 @@ class WritingAssistant:
             }
         
         return character_counts
+
+    def plot_character_presence(self, project_id):
+        """Визуализация представленности персонажей"""
+        analysis = self.character_analysis(project_id)
+        if not analysis:
+            print("Нет данных для визуализации")
+            return
+        
+        names = list(analysis.keys())
+        counts = [data["count"] for data in analysis.values()]
+        roles = [data["role"] for data in analysis.values()]
+        
+        # Цвета по ролям
+        color_map = {
+            "protagonist": "gold",
+            "antagonist": "crimson",
+            "supporting": "skyblue"
+        }
+        colors = [color_map.get(role, "gray") for role in roles]
+        
+        plt.figure(figsize=(12, 6))
+        plt.bar(names, counts, color=colors)
+        plt.title("Упоминаемость персонажей")
+        plt.ylabel("Количество упоминаний")
+        plt.xticks(rotation=45, ha="right")
+        plt.tight_layout()
+        plt.show()
