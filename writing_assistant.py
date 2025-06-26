@@ -133,3 +133,14 @@ class WritingAssistant:
             "offset": match.offset,
             "length": match.length
         } for match in matches]
+
+    def improve_sentence(self, sentence):
+        """Улучшение предложения"""
+        # Простая реализация - в реальном приложении можно использовать GPT или другие продвинутые модели
+        improvements = [
+            "Рассмотрите возможность сделать это предложение более выразительным: ",
+            "Попробуйте перефразировать для большей ясности: ",
+            "Для усиления воздействия: "
+        ]
+        
+        return random.choice(improvements) + sentence.capitalize()
