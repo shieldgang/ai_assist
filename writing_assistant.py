@@ -191,3 +191,28 @@ class WritingAssistant:
             ]
         
         return random.sample(ideas, min(num_ideas, len(ideas)))
+
+    def character_analysis(self, project_id):
+        """Анализ представленности персонажей"""
+        project = next((p for p in self.projects if p["id"] == project_id), None)
+        if not project:
+            raise ValueError("Проект не найден")
+        
+        if not project["chapters"]:
+            return {}
+        
+        # Объединяем весь текст проекта
+        full_text = " ".join(chapter["content"] for chapter in project["chapters"])
+        
+        # Счетчик упоминаний персонажей
+        character_counts = {}
+        for character in project["characters"]:
+            # Поиск упоминаний имени и возможных прозвищ
+            count = len(re.findall(rf"\b{re.escape(character['name'])}\b", full_text, re.IGNORECASE))
+            character_counts[character["name"]] = {
+                "count": count,
+                "role": character["role"],
+                "mention_per_chapter": count / len(project["chapters"]) if project["chapters"] else 0
+            }
+        
+        return character_counts
