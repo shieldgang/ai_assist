@@ -417,4 +417,5 @@ if __name__ == "__main__":
     print("\nПример диалога:")
     for line in dialogue:
         print(line)
-    
+     # Визуализация
+    assistant.plot_character_presence(project_id)
