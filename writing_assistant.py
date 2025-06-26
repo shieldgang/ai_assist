@@ -337,3 +337,27 @@ class WritingAssistant:
         ]
         
         return random.choice(dialogues)
+
+    def plot_text_complexity(self, project_id):
+        """Визуализация сложности текста по главам"""
+        project = next((p for p in self.projects if p["id"] == project_id), None)
+        if not project or len(project["chapters"]) < 2:
+            print("Недостаточно данных для визуализации")
+            return
+        
+        complexities = []
+        for chapter in project["chapters"]:
+            analysis = self.analyze_text(chapter["content"])
+            complexities.append(analysis["complexity_ratio"])
+        
+        chapter_numbers = [f"Глава {i+1}" for i in range(len(complexities))]
+        
+        plt.figure(figsize=(12, 6))
+        plt.plot(chapter_numbers, complexities, 'o-')
+        plt.title("Изменение сложности текста по главам")
+        plt.xlabel("Глава")
+        plt.ylabel("Коэффициент сложности")
+        plt.ylim(0, 0.5)
+        plt.grid(True, linestyle='--', alpha=0.7)
+        plt.tight_layout()
+        plt.show()
