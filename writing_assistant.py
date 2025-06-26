@@ -55,3 +55,21 @@ class WritingAssistant:
         self.projects.append(project)
         self.save_data()
         return project
+
+    def add_chapter(self, project_id, title, content):
+        """Добавление главы"""
+        project = next((p for p in self.projects if p["id"] == project_id), None)
+        if not project:
+            raise ValueError("Проект не найден")
+        
+        chapter = {
+            "id": len(project["chapters"]) + 1,
+            "title": title,
+            "content": content,
+            "created_at": datetime.now().isoformat(),
+            "modified_at": datetime.now().isoformat()
+        }
+        
+        project["chapters"].append(chapter)
+        self.save_data()
+        return chapter
