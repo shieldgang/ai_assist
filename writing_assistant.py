@@ -269,3 +269,28 @@ class WritingAssistant:
             "similarity_matrix": similarity_matrix.tolist(),
             "chapter_similarities": avg_similarities
         }
+
+    def find_repetitions(self, text, threshold=0.05):
+        """Поиск повторяющихся слов и фраз"""
+        words = [word.lower() for word in word_tokenize(text) if word.isalpha()]
+        lemmas = [self.lemmatizer.lemmatize(word) for word in words]
+        
+        # Счетчик лемм
+        lemma_counts = Counter(lemmas)
+        total_words = len(words)
+        
+        # Находим слова, которые встречаются слишком часто
+        repetitive_words = []
+        for lemma, count in lemma_counts.items():
+            frequency = count / total_words
+            if frequency > threshold:
+                repetitive_words.append({
+                    "word": lemma,
+                    "count": count,
+                    "frequency": frequency
+                })
+        
+        # Сортируем по частоте
+        repetitive_words.sort(key=lambda x: x["frequency"], reverse=True)
+        
+        return repetitive_words
