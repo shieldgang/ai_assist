@@ -122,3 +122,14 @@ class WritingAssistant:
             "complexity_ratio": complexity_ratio,
             "pos_distribution": dict(pos_counts.most_common())
         }
+
+    def grammar_check(self, text):
+        """Проверка грамматики и стиля"""
+        matches = self.tool.check(text)
+        return [{
+            "message": match.message,
+            "category": match.category,
+            "replacements": match.replacements[:3],
+            "offset": match.offset,
+            "length": match.length
+        } for match in matches]
