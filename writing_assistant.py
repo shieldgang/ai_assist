@@ -40,3 +40,18 @@ class WritingAssistant:
         with open(self.data_file, "w") as f:
             json.dump(self.projects, f, indent=2)
     
+    def create_project(self, title, genre, description=""):
+        """Создание нового проекта"""
+        project = {
+            "id": len(self.projects) + 1,
+            "title": title,
+            "genre": genre,
+            "description": description,
+            "chapters": [],
+            "characters": [],
+            "notes": [],
+            "created_at": datetime.now().isoformat()
+        }
+        self.projects.append(project)
+        self.save_data()
+        return project
