@@ -361,3 +361,60 @@ class WritingAssistant:
         plt.grid(True, linestyle='--', alpha=0.7)
         plt.tight_layout()
         plt.show()
+
+ 
+# Пример использования
+if __name__ == "__main__":
+    assistant = WritingAssistant()
+    
+    # Создание проекта
+    if not assistant.projects:
+        project = assistant.create_project("Потерянное королевство", "fantasy", "История о забытом магическом королевстве")
+    
+    # Добавление персонажей
+    project_id = assistant.projects[0]["id"]
+    assistant.add_character(project_id, "Элдан", "protagonist", "Молодой крестьянин, обнаруживший магические способности")
+    assistant.add_character(project_id, "Моргана", "antagonist", "Темная колдунья, стремящаяся к власти")
+    
+    # Добавление главы
+    chapter_text = """
+    Элдан шел по темному лесу, чувствуя, как магия пульсирует в его жилах. 
+    Он не понимал, откуда у него эти способности, но знал, что должен найти ответы. 
+    Внезапно перед ним появилась фигура в черном плаще. Это была Моргана, ее глаза сверкали зловещим светом.
+    "Ты опоздал, мальчик," - прошипела она, поднимая руки. Элдан почувствовал, как сжимается воздух вокруг него.
+    """
+    assistant.add_chapter(project_id, "Пробуждение сил", chapter_text)
+    
+    # Анализ текста
+    analysis = assistant.analyze_text(chapter_text)
+    print("\nАнализ текста главы:")
+    print(f"Слов: {analysis['word_count']}, Предложений: {analysis['sentence_count']}")
+    print(f"Средняя длина предложения: {analysis['avg_sentence_length']:.1f} слов")
+    print("Частые слова:", ", ".join(word for word, count in analysis['top_words']))
+    
+    # Проверка грамматики
+    errors = assistant.grammar_check(chapter_text)
+    print(f"\nНайдено грамматических ошибок: {len(errors)}")
+    if errors:
+        print("Первая ошибка:", errors[0]["message"])
+    
+    # Генерация идей
+    ideas = assistant.generate_ideas(project_id)
+    print("\nИдеи для развития сюжета:")
+    for i, idea in enumerate(ideas, 1):
+        print(f"{i}. {idea}")
+    
+    # Анализ персонажей
+    char_analysis = assistant.character_analysis(project_id)
+    print("\nУпоминаемость персонажей:")
+    for char, data in char_analysis.items():
+        print(f"- {char}: {data['count']} упоминаний")
+    
+    # Генерация диалога
+    eldan = assistant.projects[0]["characters"][0]
+    morgana = assistant.projects[0]["characters"][1]
+    dialogue = assistant.generate_dialogue(eldan, morgana, "Конфронтация в лесу")
+    print("\nПример диалога:")
+    for line in dialogue:
+        print(line)
+    
