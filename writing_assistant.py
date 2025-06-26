@@ -91,3 +91,34 @@ class WritingAssistant:
         project["characters"].append(character)
         self.save_data()
         return character
+
+    def analyze_text(self, text):
+        """Анализ текста"""
+        # Статистика
+        word_count = len(word_tokenize(text))
+        sentence_count = len(sent_tokenize(text))
+        avg_sentence_length = word_count / sentence_count if sentence_count > 0 else 0
+        
+        # Частотность слов
+        words = [word.lower() for word in word_tokenize(text) if word.isalpha()]
+        stop_words = set(stopwords.words('english'))
+        filtered_words = [word for word in words if word not in stop_words]
+        freq_dist = FreqDist(filtered_words)
+        
+        # Сложность текста
+        complex_words = [word for word in filtered_words if len(word) > 6]
+        complexity_ratio = len(complex_words) / len(filtered_words) if filtered_words else 0
+        
+        # Части речи
+        pos_tags = nltk.pos_tag(words)
+        pos_counts = Counter(tag for word, tag in pos_tags)
+        
+        return {
+            "word_count": word_count,
+            "sentence_count": sentence_count,
+            "avg_sentence_length": avg_sentence_length,
+            "top_words": freq_dist.most_common(10),
+            "vocabulary_richness": len(set(words)) / len(words) if words else 0,
+            "complexity_ratio": complexity_ratio,
+            "pos_distribution": dict(pos_counts.most_common())
+        }
