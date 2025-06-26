@@ -28,4 +28,15 @@ class WritingAssistant:
         self.tool = language_tool_python.LanguageTool('en-US')
         self.lemmatizer = WordNetLemmatizer()
         self.load_data()
+
+    def load_data(self):
+        """Загрузка проектов из файла"""
+        if os.path.exists(self.data_file):
+            with open(self.data_file) as f:
+                self.projects = json.load(f)
+    
+    def save_data(self):
+        """Сохранение проектов в файл"""
+        with open(self.data_file, "w") as f:
+            json.dump(self.projects, f, indent=2)
     
