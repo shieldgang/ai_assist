@@ -20,3 +20,12 @@ nltk.download('punkt')
 nltk.download('stopwords')
 nltk.download('wordnet')
 nltk.download('averaged_perceptron_tagger')
+
+class WritingAssistant:
+    def __init__(self, data_file="writing_projects.json"):
+        self.data_file = data_file
+        self.projects = []
+        self.tool = language_tool_python.LanguageTool('en-US')
+        self.lemmatizer = WordNetLemmatizer()
+        self.load_data()
+    
