@@ -73,3 +73,21 @@ class WritingAssistant:
         project["chapters"].append(chapter)
         self.save_data()
         return chapter
+
+    def add_character(self, project_id, name, role, description=""):
+        """Добавление персонажа"""
+        project = next((p for p in self.projects if p["id"] == project_id), None)
+        if not project:
+            raise ValueError("Проект не найден")
+        
+        character = {
+            "id": len(project["characters"]) + 1,
+            "name": name,
+            "role": role,  # protagonist, antagonist, supporting
+            "description": description,
+            "traits": []
+        }
+        
+        project["characters"].append(character)
+        self.save_data()
+        return character
